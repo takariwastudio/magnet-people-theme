@@ -307,7 +307,7 @@
     transition: all 0.2s ease;
   }
 
-  .mp-reto__radio-card input:checked + .mp-reto__radio-ui {
+  .mp-reto__radio-card input:checked+.mp-reto__radio-ui {
     background: var(--mp-black);
     border-color: var(--mp-black);
     color: var(--mp-white);
@@ -522,6 +522,7 @@
 
   /* ── Responsive ── */
   @media (max-width: 720px) {
+
     .mp-reto__member-grid,
     .mp-reto__compare-grid,
     .mp-reto__visual-toggle {
@@ -564,12 +565,7 @@
 
   <div class="mp-reto__band">
     <div class="mp-reto__card">
-      <form
-        id="mpRetoForm"
-        action="https://api.web3forms.com/submit"
-        method="POST"
-        novalidate
-      >
+      <form id="mpRetoForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
         <!-- Web3Forms config (las Access Keys se configuran en WEB3FORMS_KEYS al final) -->
         <input type="hidden" name="subject" value="Reto Magnet de diciembre — Nueva respuesta" />
         <input type="hidden" name="from_name" value="Magnet People · Reto Diciembre" />
@@ -581,65 +577,36 @@
         <div class="mp-reto__member-grid">
           <div class="mp-reto__field">
             <label class="mp-reto__label--sm" for="mp_nombre">Nombre completo *</label>
-            <input
-              class="mp-reto__input mp-reto__input--pill"
-              type="text"
-              id="mp_nombre"
-              name="Nombre"
-              placeholder="Tu nombre"
-              required
-            />
+            <input class="mp-reto__input mp-reto__input--pill" type="text" id="mp_nombre" name="Nombre"
+              placeholder="Tu nombre" required />
           </div>
 
           <div class="mp-reto__field">
             <label class="mp-reto__label--sm" for="mp_email">Correo electrónico *</label>
-            <input
-              class="mp-reto__input mp-reto__input--pill"
-              type="email"
-              id="mp_email"
-              name="email"
-              placeholder="tu@correo.com"
-              required
-            />
+            <input class="mp-reto__input mp-reto__input--pill" type="email" id="mp_email" name="email"
+              placeholder="tu@correo.com" required />
           </div>
 
           <div class="mp-reto__field">
             <label class="mp-reto__label--sm" for="mp_instagram">
               Instagram <span class="mp-reto__badge-opt">Opcional</span>
             </label>
-            <input
-              class="mp-reto__input mp-reto__input--pill"
-              type="text"
-              id="mp_instagram"
-              name="Instagram"
-              placeholder="@tuusuario"
-            />
+            <input class="mp-reto__input mp-reto__input--pill" type="text" id="mp_instagram" name="Instagram"
+              placeholder="@tuusuario" />
           </div>
         </div>
 
         <div class="mp-reto__member-grid mp-reto__member-grid--two">
           <div class="mp-reto__field">
             <label class="mp-reto__label--sm" for="mp_industria">Industria *</label>
-            <input
-              class="mp-reto__input mp-reto__input--pill"
-              type="text"
-              id="mp_industria"
-              name="Industria"
-              placeholder="Ej. Relaciones Públicas"
-              required
-            />
+            <input class="mp-reto__input mp-reto__input--pill" type="text" id="mp_industria" name="Industria"
+              placeholder="Ej. Relaciones Públicas" required />
           </div>
 
           <div class="mp-reto__field">
             <label class="mp-reto__label--sm" for="mp_rol">Rol *</label>
-            <input
-              class="mp-reto__input mp-reto__input--pill"
-              type="text"
-              id="mp_rol"
-              name="Rol"
-              placeholder="Ej. CEO"
-              required
-            />
+            <input class="mp-reto__input mp-reto__input--pill" type="text" id="mp_rol" name="Rol" placeholder="Ej. CEO"
+              required />
           </div>
         </div>
 
@@ -659,14 +626,9 @@
             </div>
             <p class="mp-reto__hint">Escríbela en una oración, como se la dirías a un colega.</p>
             <div class="mp-reto__indented">
-              <textarea
-                class="mp-reto__textarea"
-                id="mp_q1"
-                name="1_Ensenanza_principal"
-                rows="2"
+              <textarea class="mp-reto__textarea" id="mp_q1" name="1_Ensenanza_principal" rows="2"
                 placeholder="Ej. Este año aprendí que una estrategia solo funciona si el equipo sabe qué hacer con ella."
-                required
-              ></textarea>
+                required></textarea>
             </div>
           </div>
 
@@ -679,17 +641,12 @@
               </label>
             </div>
             <p class="mp-reto__hint">
-              Cuéntanos qué pasó en dos o tres oraciones. Si recuerdas el mes, la actividad o algún detalle de la escena, inclúyelo.
+              Cuéntanos qué pasó en dos o tres oraciones. Si recuerdas el mes, la actividad o algún detalle de la
+              escena, inclúyelo.
             </p>
             <div class="mp-reto__indented">
-              <textarea
-                class="mp-reto__textarea"
-                id="mp_q2"
-                name="2_Momento_historia"
-                rows="3"
-                placeholder="Cuéntanos la escena o el momento clave..."
-                required
-              ></textarea>
+              <textarea class="mp-reto__textarea" id="mp_q2" name="2_Momento_historia" rows="3"
+                placeholder="Cuéntanos la escena o el momento clave..." required></textarea>
             </div>
           </div>
 
@@ -704,13 +661,8 @@
             </div>
             <p class="mp-reto__hint">Comparte hasta donde te sientas cómodo.</p>
             <div class="mp-reto__indented">
-              <textarea
-                class="mp-reto__textarea"
-                id="mp_q3"
-                name="3_Reflexion_personal_opcional"
-                rows="3"
-                placeholder="Tu reflexión personal..."
-              ></textarea>
+              <textarea class="mp-reto__textarea" id="mp_q3" name="3_Reflexion_personal_opcional" rows="3"
+                placeholder="Tu reflexión personal..."></textarea>
             </div>
           </div>
 
@@ -726,25 +678,15 @@
             <div class="mp-reto__compare-grid">
               <div class="mp-reto__compare-box">
                 <label class="mp-reto__compare-tag" for="mp_q4_antes">Antes yo...</label>
-                <textarea
-                  class="mp-reto__textarea"
-                  id="mp_q4_antes"
-                  name="4_Cambio_Antes_yo"
-                  rows="2"
+                <textarea class="mp-reto__textarea" id="mp_q4_antes" name="4_Cambio_Antes_yo" rows="2"
                   placeholder="Ej. Explicaba el plan general y asumía que todos sabían cómo arrancar."
-                  required
-                ></textarea>
+                  required></textarea>
               </div>
               <div class="mp-reto__compare-box mp-reto__compare-box--now">
                 <label class="mp-reto__compare-tag" for="mp_q4_ahora">Ahora yo...</label>
-                <textarea
-                  class="mp-reto__textarea"
-                  id="mp_q4_ahora"
-                  name="4_Cambio_Ahora_yo"
-                  rows="2"
+                <textarea class="mp-reto__textarea" id="mp_q4_ahora" name="4_Cambio_Ahora_yo" rows="2"
                   placeholder="Ej. Cierro cada reunión con tres acuerdos: qué se hace primero, quién lo hace y para cuándo."
-                  required
-                ></textarea>
+                  required></textarea>
               </div>
             </div>
           </div>
@@ -759,14 +701,9 @@
             </div>
             <p class="mp-reto__hint">Dale un consejo que pueda poner en práctica.</p>
             <div class="mp-reto__indented">
-              <textarea
-                class="mp-reto__textarea"
-                id="mp_q5"
-                name="5_Valor_y_consejo_audiencia"
-                rows="3"
+              <textarea class="mp-reto__textarea" id="mp_q5" name="5_Valor_y_consejo_audiencia" rows="3"
                 placeholder="Ej. A líderes que están cerrando el año con un plan para enero: pide al equipo que diga en voz alta cuál es el primer paso..."
-                required
-              ></textarea>
+                required></textarea>
             </div>
           </div>
 
@@ -779,7 +716,8 @@
               </span>
             </div>
             <p class="mp-reto__hint">
-              Describe el material que tienes (o compártenos un enlace), aunque sea una foto de tu espacio de trabajo o un video corto. Si todavía no tienes visual, selecciona «Sugieran uno que pueda crear».
+              Describe el material que tienes (o compártenos un enlace), aunque sea una foto de tu espacio de trabajo o
+              un video corto. Si todavía no tienes visual, selecciona «Sugieran uno que pueda crear».
             </p>
 
             <div class="mp-reto__indented">
@@ -795,25 +733,17 @@
               </div>
 
               <div id="mpVisualOwnBox" style="display: flex; flex-direction: column; gap: 12px;">
-                <textarea
-                  class="mp-reto__textarea"
-                  id="mp_q6_desc"
-                  name="6_Descripcion_visual"
-                  rows="2"
-                  placeholder="Describe brevemente tu foto o video (ej. foto de mi libreta, video corto en mi estudio)..."
-                ></textarea>
+                <textarea class="mp-reto__textarea" id="mp_q6_desc" name="6_Descripcion_visual" rows="2"
+                  placeholder="Describe brevemente tu foto o video (ej. foto de mi libreta, video corto en mi estudio)..."></textarea>
 
-                <input
-                  class="mp-reto__input mp-reto__input--pill"
-                  type="url"
-                  id="mp_q6_link"
+                <input class="mp-reto__input mp-reto__input--pill" type="url" id="mp_q6_link"
                   name="6_Enlace_visual_opcional"
-                  placeholder="Enlace a tu foto o video (Drive, iCloud, Dropbox, WeTransfer — opcional)"
-                />
+                  placeholder="Enlace a tu foto o video (Drive, iCloud, Dropbox, WeTransfer — opcional)" />
               </div>
 
               <div class="mp-reto__suggest-note" id="mpVisualSuggestNote">
-                ¡Perfecto! Con tus respuestas te sugeriremos una idea concreta de foto o video corto que puedas crear fácilmente con tu celular.
+                ¡Perfecto! Con tus respuestas te sugeriremos una idea concreta de foto o video corto que puedas crear
+                fácilmente con tu celular.
               </div>
             </div>
           </div>
@@ -858,14 +788,9 @@
                 </label>
               </div>
 
-              <input
-                class="mp-reto__input mp-reto__input--pill"
-                type="text"
-                id="mp_q7_otra"
-                name="7_Plataforma_otra"
+              <input class="mp-reto__input mp-reto__input--pill" type="text" id="mp_q7_otra" name="7_Plataforma_otra"
                 placeholder="Especifica la otra plataforma (ej. YouTube Shorts, Newsletter...)"
-                style="display: none;"
-              />
+                style="display: none;" />
             </div>
           </div>
         </div>
@@ -875,7 +800,8 @@
             Enviar mis respuestas
           </button>
           <p class="mp-reto__privacy">
-            Tus respuestas se usarán únicamente para preparar tu borrador de post y dirección visual del Reto Magnet de diciembre.
+            Tus respuestas se usarán únicamente para preparar tu borrador de post y dirección visual del Reto Magnet de
+            diciembre.
           </p>
           <div class="mp-reto__status" id="mpRetoStatus" role="alert"></div>
         </div>
@@ -884,7 +810,8 @@
       <!-- Estado de confirmación tras enviar -->
       <div class="mp-reto__success" id="mpRetoSuccess">
         <div class="mp-reto__success-icon" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
         </div>
@@ -905,8 +832,8 @@
   (function () {
     // ── CONFIGURACIÓN: pega aquí tus Access Keys de https://web3forms.com/ ──
     const WEB3FORMS_KEYS = [
-      "TU_ACCESS_KEY_CORREO_1",
-      "TU_ACCESS_KEY_CORREO_2", // Borra esta línea si solo usarás 1 correo
+      "e9cb0a1a-3dee-430c-9e1d-8f55c5362a71",
+      "1e7b3b26-821b-4056-a682-5eb8d894eb83", // Borra esta línea si solo usarás 1 correo
     ];
 
     const form = document.getElementById("mpRetoForm");
