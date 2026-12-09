@@ -1,0 +1,942 @@
+<!-- =========================================================
+     Magnet People — Reto de Diciembre (Fase 1 · Web3Forms Free)
+     Bloque HTML listo para pegar en una página de Ghost
+     (Pages -> New page -> "+" -> HTML)
+
+     CONFIGURACIÓN (Plan Free — hasta 2 correos):
+     1. Crea una Access Key gratis en https://web3forms.com/ para el correo 1
+        y otra Access Key gratis para el correo 2.
+     2. Al final de este archivo (en WEB3FORMS_KEYS), reemplaza:
+        - "TU_ACCESS_KEY_CORREO_1"
+        - "TU_ACCESS_KEY_CORREO_2" (borra esta línea si solo usarás 1 correo)
+     ========================================================= -->
+
+<style>
+  .mp-reto,
+  .mp-reto *,
+  .mp-reto *::before,
+  .mp-reto *::after {
+    box-sizing: border-box;
+  }
+
+  .mp-reto {
+    --mp-red: #dc2327;
+    --mp-red-dark: #b91c20;
+    --mp-black: #1a1a1a;
+    --mp-gray-600: #5a5a5a;
+    --mp-gray-400: #8c8c8c;
+    --mp-gray-200: #e2e6ea;
+    --mp-gray-100: #f5f7f9;
+    --mp-sky: #d8e7f3;
+    --mp-sky-accent: #c3dff5;
+    --mp-white: #ffffff;
+    --mp-font-head: "Poppins", "Nunito Sans", system-ui, -apple-system, sans-serif;
+    --mp-font-body: "Nunito Sans", "Inter", system-ui, -apple-system, sans-serif;
+
+    font-family: var(--mp-font-body);
+    color: var(--mp-black);
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 16px 0 48px;
+    line-height: 1.6;
+  }
+
+  /* ── Encabezado ── */
+  .mp-reto__header {
+    text-align: center;
+    margin-bottom: 32px;
+    padding: 0 8px;
+  }
+
+  .mp-reto__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(220, 35, 39, 0.1);
+    color: var(--mp-red);
+    font-family: var(--mp-font-head);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 9999px;
+    margin-bottom: 16px;
+  }
+
+  .mp-reto__title {
+    font-family: var(--mp-font-head);
+    font-size: clamp(1.85rem, 4vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--mp-black);
+    margin: 0 0 16px;
+  }
+
+  .mp-reto__intro {
+    font-size: clamp(1rem, 1.5vw, 1.12rem);
+    color: var(--mp-gray-600);
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* ── Contenedor azul cielo exterior (línea gráfica Magnet) ── */
+  .mp-reto__band {
+    background: linear-gradient(150deg, #d8e7f3 0%, #e7f1f8 55%, #cfe3f4 100%);
+    border-radius: 36px;
+    padding: clamp(20px, 4vw, 40px);
+    position: relative;
+  }
+
+  /* ── Tarjeta blanca principal ── */
+  .mp-reto__card {
+    background: var(--mp-white);
+    border-radius: 28px;
+    padding: clamp(24px, 4.5vw, 48px);
+    box-shadow: 0 16px 48px rgba(26, 26, 26, 0.07);
+  }
+
+  /* ── Bloques / Secciones internas ── */
+  .mp-reto__section-label {
+    font-family: var(--mp-font-head);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--mp-red);
+    margin: 0 0 18px;
+  }
+
+  .mp-reto__divider {
+    border: 0;
+    border-top: 1px solid var(--mp-gray-200);
+    margin: 32px 0;
+  }
+
+  /* ── Grid de datos del miembro ── */
+  .mp-reto__member-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* ── Preguntas ── */
+  .mp-reto__questions {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .mp-reto__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mp-reto__q-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .mp-reto__q-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--mp-black);
+    color: var(--mp-white);
+    font-family: var(--mp-font-head);
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  .mp-reto__label {
+    font-family: var(--mp-font-head);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--mp-black);
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  .mp-reto__label--sm {
+    font-family: var(--mp-font-body);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--mp-black);
+  }
+
+  .mp-reto__badge-opt {
+    display: inline-block;
+    font-family: var(--mp-font-body);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--mp-gray-600);
+    background: var(--mp-gray-100);
+    border: 1px solid var(--mp-gray-200);
+    border-radius: 9999px;
+    padding: 2px 9px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .mp-reto__hint {
+    font-size: 0.88rem;
+    color: var(--mp-gray-600);
+    margin: 0;
+    padding-left: 40px;
+  }
+
+  /* ── Inputs & Textareas ── */
+  .mp-reto__input,
+  .mp-reto__textarea {
+    width: 100%;
+    font-family: var(--mp-font-body);
+    font-size: 0.96rem;
+    color: var(--mp-black);
+    background: var(--mp-white);
+    border: 1.5px solid #d5dbe1;
+    border-radius: 16px;
+    padding: 13px 16px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .mp-reto__input--pill {
+    border-radius: 9999px;
+    padding: 12px 18px;
+  }
+
+  .mp-reto__textarea {
+    min-height: 98px;
+    resize: vertical;
+    line-height: 1.55;
+  }
+
+  .mp-reto__input::placeholder,
+  .mp-reto__textarea::placeholder {
+    color: var(--mp-gray-400);
+  }
+
+  .mp-reto__input:focus,
+  .mp-reto__textarea:focus {
+    border-color: var(--mp-black);
+    box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.08);
+  }
+
+  /* ── Pregunta 4: Antes yo / Ahora yo ── */
+  .mp-reto__compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding-left: 40px;
+  }
+
+  .mp-reto__compare-box {
+    background: var(--mp-gray-100);
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mp-reto__compare-tag {
+    font-family: var(--mp-font-head);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--mp-black);
+  }
+
+  .mp-reto__compare-box--now .mp-reto__compare-tag {
+    color: var(--mp-red);
+  }
+
+  .mp-reto__indented {
+    padding-left: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* ── Pregunta 6: Selector visual + adjunto ── */
+  .mp-reto__visual-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .mp-reto__radio-card {
+    position: relative;
+    cursor: pointer;
+    margin: 0;
+  }
+
+  .mp-reto__radio-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mp-reto__radio-ui {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: 9999px;
+    border: 1.5px solid #d5dbe1;
+    background: var(--mp-white);
+    font-family: var(--mp-font-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--mp-black);
+    transition: all 0.2s ease;
+  }
+
+  .mp-reto__radio-card input:checked + .mp-reto__radio-ui {
+    background: var(--mp-black);
+    border-color: var(--mp-black);
+    color: var(--mp-white);
+  }
+
+  .mp-reto__upload-box {
+    border: 1.5px dashed #b9c5d0;
+    border-radius: 18px;
+    background: var(--mp-gray-100);
+    padding: 18px 20px;
+    text-align: center;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    cursor: pointer;
+  }
+
+  .mp-reto__upload-box:hover,
+  .mp-reto__upload-box.is-dragover {
+    border-color: var(--mp-red);
+    background: #fdf3f3;
+  }
+
+  .mp-reto__upload-input {
+    display: none;
+  }
+
+  .mp-reto__upload-title {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--mp-black);
+    margin: 0 0 4px;
+  }
+
+  .mp-reto__upload-sub {
+    font-size: 0.8rem;
+    color: var(--mp-gray-600);
+    margin: 0;
+  }
+
+  .mp-reto__file-chip {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--mp-white);
+    border: 1px solid var(--mp-gray-200);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.86rem;
+    margin-top: 10px;
+    text-align: left;
+  }
+
+  .mp-reto__file-chip.is-visible {
+    display: flex;
+  }
+
+  .mp-reto__file-name {
+    font-weight: 700;
+    color: var(--mp-black);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mp-reto__file-remove {
+    background: none;
+    border: 0;
+    color: var(--mp-red);
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 2px 6px;
+  }
+
+  .mp-reto__suggest-note {
+    display: none;
+    background: var(--mp-gray-100);
+    border-left: 4px solid var(--mp-red);
+    border-radius: 0 14px 14px 0;
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    color: var(--mp-gray-600);
+  }
+
+  .mp-reto__suggest-note.is-visible {
+    display: block;
+  }
+
+  /* ── Footer del formulario y botón CTA ── */
+  .mp-reto__actions {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+
+  .mp-reto__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 240px;
+    padding: 15px 38px;
+    border-radius: 9999px;
+    border: 0;
+    background: var(--mp-red);
+    color: var(--mp-white);
+    font-family: var(--mp-font-head);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(220, 35, 39, 0.28);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .mp-reto__btn:hover:not(:disabled) {
+    background: var(--mp-red-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(220, 35, 39, 0.36);
+  }
+
+  .mp-reto__btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .mp-reto__privacy {
+    font-size: 0.8rem;
+    color: var(--mp-gray-400);
+    margin: 0;
+    max-width: 520px;
+  }
+
+  /* ── Estados (error / éxito) ── */
+  .mp-reto__status {
+    display: none;
+    width: 100%;
+    border-radius: 16px;
+    padding: 16px 20px;
+    font-size: 0.94rem;
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  .mp-reto__status.is-error {
+    display: block;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+  }
+
+  .mp-reto__success {
+    display: none;
+    text-align: center;
+    padding: 28px 16px;
+  }
+
+  .mp-reto__success.is-visible {
+    display: block;
+  }
+
+  .mp-reto__success-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(220, 35, 39, 0.1);
+    color: var(--mp-red);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .mp-reto__success h3 {
+    font-family: var(--mp-font-head);
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin: 0 0 12px;
+    color: var(--mp-black);
+  }
+
+  .mp-reto__success p {
+    font-size: 1rem;
+    color: var(--mp-gray-600);
+    max-width: 520px;
+    margin: 0 auto 24px;
+  }
+
+  .mp-reto__btn--secondary {
+    background: var(--mp-black);
+    box-shadow: none;
+  }
+
+  .mp-reto__btn--secondary:hover:not(:disabled) {
+    background: #333333;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 720px) {
+    .mp-reto__member-grid,
+    .mp-reto__compare-grid,
+    .mp-reto__visual-toggle {
+      grid-template-columns: 1fr;
+    }
+
+    .mp-reto__hint,
+    .mp-reto__compare-grid,
+    .mp-reto__indented {
+      padding-left: 0;
+    }
+
+    .mp-reto__band {
+      border-radius: 24px;
+      padding: 14px;
+    }
+
+    .mp-reto__card {
+      border-radius: 20px;
+      padding: 22px 18px;
+    }
+
+    .mp-reto__btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<section class="mp-reto" id="mp-reto-diciembre">
+  <header class="mp-reto__header">
+    <span class="mp-reto__eyebrow">Reto Magnet de diciembre</span>
+    <h1 class="mp-reto__title">Lo que este año me enseñó</h1>
+    <p class="mp-reto__intro">
+      Piensa en un momento de este año que cambió tu manera de trabajar o de ver algo en tu industria.
+      Puede ser una conversación, un error, una decisión difícil o algo que aprendiste haciendo.
+      Cuéntanos qué pasó y qué te dejó: con tus respuestas, recibirás un borrador de post y una
+      sugerencia de visual para que lo revises y lo publiques en tus redes antes de terminar el año.
+    </p>
+  </header>
+
+  <div class="mp-reto__band">
+    <div class="mp-reto__card">
+      <form
+        id="mpRetoForm"
+        action="https://api.web3forms.com/submit"
+        method="POST"
+        novalidate
+      >
+        <!-- Web3Forms config (las Access Keys se configuran en WEB3FORMS_KEYS al final) -->
+        <input type="hidden" name="subject" value="Reto Magnet de diciembre — Nueva respuesta" />
+        <input type="hidden" name="from_name" value="Magnet People · Reto Diciembre" />
+        <!-- Honeypot antispam -->
+        <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
+
+        <!-- Datos de contacto -->
+        <p class="mp-reto__section-label">Tus datos</p>
+        <div class="mp-reto__member-grid">
+          <div class="mp-reto__field">
+            <label class="mp-reto__label--sm" for="mp_nombre">Nombre completo *</label>
+            <input
+              class="mp-reto__input mp-reto__input--pill"
+              type="text"
+              id="mp_nombre"
+              name="Nombre"
+              placeholder="Tu nombre"
+              required
+            />
+          </div>
+
+          <div class="mp-reto__field">
+            <label class="mp-reto__label--sm" for="mp_email">Correo electrónico *</label>
+            <input
+              class="mp-reto__input mp-reto__input--pill"
+              type="email"
+              id="mp_email"
+              name="email"
+              placeholder="tu@correo.com"
+              required
+            />
+          </div>
+
+          <div class="mp-reto__field">
+            <label class="mp-reto__label--sm" for="mp_instagram">
+              Instagram <span class="mp-reto__badge-opt">Opcional</span>
+            </label>
+            <input
+              class="mp-reto__input mp-reto__input--pill"
+              type="text"
+              id="mp_instagram"
+              name="Instagram"
+              placeholder="@tuusuario"
+            />
+          </div>
+        </div>
+
+        <hr class="mp-reto__divider" />
+
+        <!-- 6 Preguntas del reto -->
+        <p class="mp-reto__section-label">Preguntas del reto</p>
+
+        <div class="mp-reto__questions">
+          <!-- Pregunta 1 -->
+          <div class="mp-reto__field">
+            <div class="mp-reto__q-head">
+              <span class="mp-reto__q-num">1</span>
+              <label class="mp-reto__label" for="mp_q1">
+                ¿Cuál fue la enseñanza más importante que te dejó este año en tu área de expertise? *
+              </label>
+            </div>
+            <p class="mp-reto__hint">Escríbela en una oración, como se la dirías a un colega.</p>
+            <div class="mp-reto__indented">
+              <textarea
+                class="mp-reto__textarea"
+                id="mp_q1"
+                name="1_Ensenanza_principal"
+                rows="2"
+                placeholder="Ej. Este año aprendí que una estrategia solo funciona si el equipo sabe qué hacer con ella."
+                required
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Pregunta 2 -->
+          <div class="mp-reto__field">
+            <div class="mp-reto__q-head">
+              <span class="mp-reto__q-num">2</span>
+              <label class="mp-reto__label" for="mp_q2">
+                ¿En qué momento se te hizo clara esa enseñanza? *
+              </label>
+            </div>
+            <p class="mp-reto__hint">
+              Cuéntanos qué pasó en dos o tres oraciones. Si recuerdas el mes, la actividad o algún detalle de la escena, inclúyelo.
+            </p>
+            <div class="mp-reto__indented">
+              <textarea
+                class="mp-reto__textarea"
+                id="mp_q2"
+                name="2_Momento_historia"
+                rows="3"
+                placeholder="Cuéntanos la escena o el momento clave..."
+                required
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Pregunta 3 (Opcional) -->
+          <div class="mp-reto__field">
+            <div class="mp-reto__q-head">
+              <span class="mp-reto__q-num">3</span>
+              <label class="mp-reto__label" for="mp_q3">
+                ¿Cómo te sentiste en ese momento y qué hizo que te importara tanto?
+                <span class="mp-reto__badge-opt">Opcional</span>
+              </label>
+            </div>
+            <p class="mp-reto__hint">Comparte hasta donde te sientas cómodo.</p>
+            <div class="mp-reto__indented">
+              <textarea
+                class="mp-reto__textarea"
+                id="mp_q3"
+                name="3_Reflexion_personal_opcional"
+                rows="3"
+                placeholder="Tu reflexión personal..."
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Pregunta 4 -->
+          <div class="mp-reto__field">
+            <div class="mp-reto__q-head">
+              <span class="mp-reto__q-num">4</span>
+              <span class="mp-reto__label">
+                ¿Qué haces distinto hoy como profesional a raíz de esa experiencia? *
+              </span>
+            </div>
+            <p class="mp-reto__hint">Completa: «Antes yo __. Ahora yo __».</p>
+            <div class="mp-reto__compare-grid">
+              <div class="mp-reto__compare-box">
+                <label class="mp-reto__compare-tag" for="mp_q4_antes">Antes yo...</label>
+                <textarea
+                  class="mp-reto__textarea"
+                  id="mp_q4_antes"
+                  name="4_Cambio_Antes_yo"
+                  rows="2"
+                  placeholder="Ej. Explicaba el plan general y asumía que todos sabían cómo arrancar."
+                  required
+                ></textarea>
+              </div>
+              <div class="mp-reto__compare-box mp-reto__compare-box--now">
+                <label class="mp-reto__compare-tag" for="mp_q4_ahora">Ahora yo...</label>
+                <textarea
+                  class="mp-reto__textarea"
+                  id="mp_q4_ahora"
+                  name="4_Cambio_Ahora_yo"
+                  rows="2"
+                  placeholder="Ej. Cierro cada reunión con tres acuerdos: qué se hace primero, quién lo hace y para cuándo."
+                  required
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pregunta 5 -->
+          <div class="mp-reto__field">
+            <div class="mp-reto__q-head">
+              <span class="mp-reto__q-num">5</span>
+              <label class="mp-reto__label" for="mp_q5">
+                ¿A quién le serviría aprender esto y qué le recomendarías hacer esta semana? *
+              </label>
+            </div>
+            <p class="mp-reto__hint">Dale un consejo que pueda poner en práctica.</p>
+            <div class="mp-reto__indented">
+              <textarea
+                class="mp-reto__textarea"
+                id="mp_q5"
+                name="5_Valor_y_consejo_audiencia"
+                rows="3"
+                placeholder="Ej. A líderes que están cerrando el año con un plan para enero: pide al equipo que diga en voz alta cuál es el primer paso..."
+                required
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Pregunta 6 -->
+          <div class="mp-reto__field">
+            <div class="mp-reto__q-head">
+              <span class="mp-reto__q-num">6</span>
+              <span class="mp-reto__label">
+                ¿Qué foto o video podría acompañar tu historia? *
+              </span>
+            </div>
+            <p class="mp-reto__hint">
+              Describe el material que tienes (o compártenos un enlace), aunque sea una foto de tu espacio de trabajo o un video corto. Si todavía no tienes visual, selecciona «Sugieran uno que pueda crear».
+            </p>
+
+            <div class="mp-reto__indented">
+              <div class="mp-reto__visual-toggle" role="radiogroup" aria-label="Tipo de visual">
+                <label class="mp-reto__radio-card">
+                  <input type="radio" name="6_Tipo_visual" value="Tengo material visual" checked />
+                  <span class="mp-reto__radio-ui">Ya tengo foto o video</span>
+                </label>
+                <label class="mp-reto__radio-card">
+                  <input type="radio" name="6_Tipo_visual" value="Sugieran uno que pueda crear" />
+                  <span class="mp-reto__radio-ui">Sugieran uno que pueda crear</span>
+                </label>
+              </div>
+
+              <div id="mpVisualOwnBox" style="display: flex; flex-direction: column; gap: 12px;">
+                <textarea
+                  class="mp-reto__textarea"
+                  id="mp_q6_desc"
+                  name="6_Descripcion_visual"
+                  rows="2"
+                  placeholder="Describe brevemente tu foto o video (ej. foto de mi libreta, video corto en mi estudio)..."
+                ></textarea>
+
+                <input
+                  class="mp-reto__input mp-reto__input--pill"
+                  type="url"
+                  id="mp_q6_link"
+                  name="6_Enlace_visual_opcional"
+                  placeholder="Enlace a tu foto o video (Drive, iCloud, Dropbox, WeTransfer — opcional)"
+                />
+              </div>
+
+              <div class="mp-reto__suggest-note" id="mpVisualSuggestNote">
+                ¡Perfecto! Con tus respuestas te sugeriremos una idea concreta de foto o video corto que puedas crear fácilmente con tu celular.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mp-reto__actions">
+          <button type="submit" class="mp-reto__btn" id="mpRetoSubmit">
+            Enviar mis respuestas
+          </button>
+          <p class="mp-reto__privacy">
+            Tus respuestas se usarán únicamente para preparar tu borrador de post y dirección visual del Reto Magnet de diciembre.
+          </p>
+          <div class="mp-reto__status" id="mpRetoStatus" role="alert"></div>
+        </div>
+      </form>
+
+      <!-- Estado de confirmación tras enviar -->
+      <div class="mp-reto__success" id="mpRetoSuccess">
+        <div class="mp-reto__success-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h3>¡Recibimos tus respuestas!</h3>
+        <p>
+          Gracias por sumarte al Reto Magnet de diciembre. Pronto te enviaremos a tu correo tu borrador
+          de post listo para copiar y la sugerencia de visual para que lo publiques antes de terminar el año.
+        </p>
+        <button type="button" class="mp-reto__btn mp-reto__btn--secondary" id="mpRetoReset">
+          Enviar otra respuesta
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    // ── CONFIGURACIÓN: pega aquí tus Access Keys de https://web3forms.com/ ──
+    const WEB3FORMS_KEYS = [
+      "TU_ACCESS_KEY_CORREO_1",
+      "TU_ACCESS_KEY_CORREO_2", // Borra esta línea si solo usarás 1 correo
+    ];
+
+    const form = document.getElementById("mpRetoForm");
+    if (!form) return;
+
+    const submitBtn = document.getElementById("mpRetoSubmit");
+    const statusBox = document.getElementById("mpRetoStatus");
+    const successBox = document.getElementById("mpRetoSuccess");
+    const resetBtn = document.getElementById("mpRetoReset");
+
+    const visualRadios = form.querySelectorAll('input[name="6_Tipo_visual"]');
+    const visualOwnBox = document.getElementById("mpVisualOwnBox");
+    const visualSuggestNote = document.getElementById("mpVisualSuggestNote");
+    const visualDesc = document.getElementById("mp_q6_desc");
+    const visualLink = document.getElementById("mp_q6_link");
+
+    function showError(msg) {
+      statusBox.textContent = msg;
+      statusBox.className = "mp-reto__status is-error";
+    }
+
+    function clearError() {
+      statusBox.textContent = "";
+      statusBox.className = "mp-reto__status";
+    }
+
+    // Toggle pregunta 6
+    function syncVisualMode() {
+      const selected = form.querySelector('input[name="6_Tipo_visual"]:checked')?.value;
+      const isSuggest = selected === "Sugieran uno que pueda crear";
+      visualOwnBox.style.display = isSuggest ? "none" : "flex";
+      visualSuggestNote.classList.toggle("is-visible", isSuggest);
+    }
+
+    visualRadios.forEach((r) => r.addEventListener("change", syncVisualMode));
+    syncVisualMode();
+
+    // Envío a Web3Forms (1 o 2 Access Keys en paralelo)
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearError();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        showError("Por favor completa los campos obligatorios marcados con *.");
+        return;
+      }
+
+      const selectedVisual = form.querySelector('input[name="6_Tipo_visual"]:checked')?.value;
+      if (selectedVisual === "Tengo material visual") {
+        const hasDesc = visualDesc.value.trim().length > 0;
+        const hasLink = visualLink.value.trim().length > 0;
+        if (!hasDesc && !hasLink) {
+          showError(
+            "En la pregunta 6, describe tu foto/video, pega un enlace o selecciona «Sugieran uno que pueda crear»."
+          );
+          visualDesc.focus();
+          return;
+        }
+      }
+
+      const activeKeys = WEB3FORMS_KEYS
+        .map((k) => (k || "").trim())
+        .filter((k) => k && !k.startsWith("TU_ACCESS_KEY"));
+
+      if (activeKeys.length === 0) {
+        showError("Falta configurar al menos un Access Key de Web3Forms en WEB3FORMS_KEYS.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = "Enviando...";
+
+      try {
+        const basePayload = Object.fromEntries(new FormData(form).entries());
+
+        const results = await Promise.allSettled(
+          activeKeys.map(async (accessKey) => {
+            const res = await fetch("https://api.web3forms.com/submit", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify({
+                ...basePayload,
+                access_key: accessKey,
+              }),
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+              throw new Error(data.message || "Error al enviar a Web3Forms");
+            }
+            return data;
+          })
+        );
+
+        const anySuccess = results.some((r) => r.status === "fulfilled");
+
+        if (anySuccess) {
+          form.style.display = "none";
+          successBox.classList.add("is-visible");
+          document.getElementById("mp-reto-diciembre").scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          const firstErr = results.find((r) => r.status === "rejected")?.reason?.message;
+          showError(firstErr || "No pudimos enviar tus respuestas. Intenta de nuevo en unos segundos.");
+        }
+      } catch (err) {
+        showError("Hubo un problema de conexión al enviar el formulario. Intenta de nuevo en unos segundos.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      form.reset();
+      clearError();
+      syncVisualMode();
+      successBox.classList.remove("is-visible");
+      form.style.display = "";
+    });
+  })();
+</script>
