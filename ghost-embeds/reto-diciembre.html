@@ -122,6 +122,11 @@
     gap: 16px;
   }
 
+  .mp-reto__member-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 16px;
+  }
+
   /* ── Preguntas ── */
   .mp-reto__questions {
     display: flex;
@@ -598,6 +603,32 @@
               id="mp_instagram"
               name="Instagram"
               placeholder="@tuusuario"
+            />
+          </div>
+        </div>
+
+        <div class="mp-reto__member-grid mp-reto__member-grid--two">
+          <div class="mp-reto__field">
+            <label class="mp-reto__label--sm" for="mp_industria">Industria *</label>
+            <input
+              class="mp-reto__input mp-reto__input--pill"
+              type="text"
+              id="mp_industria"
+              name="Industria"
+              placeholder="Ej. Relaciones Públicas"
+              required
+            />
+          </div>
+
+          <div class="mp-reto__field">
+            <label class="mp-reto__label--sm" for="mp_rol">Rol *</label>
+            <input
+              class="mp-reto__input mp-reto__input--pill"
+              type="text"
+              id="mp_rol"
+              name="Rol"
+              placeholder="Ej. CEO"
+              required
             />
           </div>
         </div>
