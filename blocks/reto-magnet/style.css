@@ -1,0 +1,480 @@
+/* =============================================
+   Block: magnet/reto-magnet
+   Magnet People v2 — Takariwa Studio
+   ============================================= */
+
+.mp-reto,
+.mp-reto *,
+.mp-reto *::before,
+.mp-reto *::after {
+  box-sizing: border-box;
+}
+
+.mp-reto {
+  --mp-red: var(--red, #e31e24);
+  --mp-red-dark: var(--darkred, #c0181d);
+  --mp-black: var(--black, #1a1a1a);
+  --mp-gray-600: var(--gray-600, #5a5a5a);
+  --mp-gray-400: var(--gray-400, #8c8c8c);
+  --mp-gray-200: #e2e6ea;
+  --mp-gray-100: #f5f7f9;
+  --mp-sky: #d8e7f3;
+  --mp-white: var(--white, #ffffff);
+  --mp-font-head: "Poppins", "Nunito Sans", system-ui, -apple-system, sans-serif;
+  --mp-font-body: "Nunito Sans", "Inter", system-ui, -apple-system, sans-serif;
+
+  font-family: var(--mp-font-body);
+  color: var(--mp-black);
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(32px, 4vw, 56px) 20px clamp(56px, 7vw, 96px);
+  line-height: 1.6;
+}
+
+/* ── Encabezado ── */
+.mp-reto__header {
+  text-align: center;
+  margin-bottom: 32px;
+  padding: 0 8px;
+}
+
+.mp-reto__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(227, 30, 36, 0.1);
+  color: var(--mp-red);
+  font-family: var(--mp-font-head);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  margin-bottom: 16px;
+}
+
+.mp-reto__title {
+  font-family: var(--mp-font-head);
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--mp-black);
+  margin: 0 0 16px;
+}
+
+.mp-reto__intro {
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  color: var(--mp-gray-600);
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ── Contenedor azul cielo exterior (línea gráfica Magnet) ── */
+.mp-reto__band {
+  background: linear-gradient(150deg, #d8e7f3 0%, #e7f1f8 55%, #cfe3f4 100%);
+  border-radius: 36px;
+  padding: clamp(20px, 4vw, 40px);
+  position: relative;
+}
+
+/* ── Tarjeta blanca principal ── */
+.mp-reto__card {
+  background: var(--mp-white);
+  border-radius: 28px;
+  padding: clamp(24px, 4.5vw, 48px);
+  box-shadow: 0 16px 48px rgba(26, 26, 26, 0.07);
+}
+
+/* ── Bloques / Secciones internas ── */
+.mp-reto__section-label {
+  font-family: var(--mp-font-head);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mp-red);
+  margin: 0 0 18px;
+}
+
+.mp-reto__divider {
+  border: 0;
+  border-top: 1px solid var(--mp-gray-200);
+  margin: 32px 0;
+}
+
+/* ── Grid de datos del miembro ── */
+.mp-reto__member-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mp-reto__member-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 16px;
+}
+
+/* ── Preguntas ── */
+.mp-reto__questions {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.mp-reto__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mp-reto__q-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.mp-reto__q-num {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--mp-black);
+  color: var(--mp-white);
+  font-family: var(--mp-font-head);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.mp-reto__label {
+  font-family: var(--mp-font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--mp-black);
+  line-height: 1.35;
+  margin: 0;
+}
+
+.mp-reto__label--sm {
+  font-family: var(--mp-font-body);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--mp-black);
+}
+
+.mp-reto__badge-opt {
+  display: inline-block;
+  font-family: var(--mp-font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--mp-gray-600);
+  background: var(--mp-gray-100);
+  border: 1px solid var(--mp-gray-200);
+  border-radius: 9999px;
+  padding: 2px 9px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.mp-reto__hint {
+  font-size: 0.88rem;
+  color: var(--mp-gray-600);
+  margin: 0;
+  padding-left: 40px;
+}
+
+/* ── Inputs & Textareas ── */
+.mp-reto__input,
+.mp-reto__textarea {
+  width: 100%;
+  font-family: var(--mp-font-body);
+  font-size: 0.96rem;
+  color: var(--mp-black);
+  background: var(--mp-white);
+  border: 1.5px solid #d5dbe1;
+  border-radius: 16px;
+  padding: 13px 16px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mp-reto__input--pill {
+  border-radius: 9999px;
+  padding: 12px 18px;
+}
+
+.mp-reto__textarea {
+  min-height: 98px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.mp-reto__input::placeholder,
+.mp-reto__textarea::placeholder {
+  color: var(--mp-gray-400);
+}
+
+.mp-reto__input:focus,
+.mp-reto__textarea:focus {
+  border-color: var(--mp-black);
+  box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.08);
+}
+
+/* ── Pregunta 4: Antes yo / Ahora yo ── */
+.mp-reto__compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding-left: 40px;
+}
+
+.mp-reto__compare-box {
+  background: var(--mp-gray-100);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mp-reto__compare-tag {
+  font-family: var(--mp-font-head);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--mp-black);
+}
+
+.mp-reto__compare-box--now .mp-reto__compare-tag {
+  color: var(--mp-red);
+}
+
+.mp-reto__indented {
+  padding-left: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Pregunta 6 & 7: Selectores ── */
+.mp-reto__visual-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mp-reto__visual-own {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mp-reto__radio-card {
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+}
+
+.mp-reto__radio-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mp-reto__radio-ui {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 9999px;
+  border: 1.5px solid #d5dbe1;
+  background: var(--mp-white);
+  font-family: var(--mp-font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--mp-black);
+  transition: all 0.2s ease;
+}
+
+.mp-reto__radio-card input:focus-visible + .mp-reto__radio-ui {
+  box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.14);
+}
+
+.mp-reto__radio-card input:checked + .mp-reto__radio-ui {
+  background: var(--mp-black);
+  border-color: var(--mp-black);
+  color: var(--mp-white);
+}
+
+.mp-reto__platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mp-reto__platforms .mp-reto__radio-ui {
+  padding: 10px 18px;
+}
+
+.mp-reto__suggest-note {
+  display: none;
+  background: var(--mp-gray-100);
+  border-left: 4px solid var(--mp-red);
+  border-radius: 0 14px 14px 0;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  color: var(--mp-gray-600);
+}
+
+.mp-reto__suggest-note.is-visible {
+  display: block;
+}
+
+/* ── Footer del formulario y botón CTA ── */
+.mp-reto__actions {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.mp-reto__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 240px;
+  padding: 15px 38px;
+  border-radius: 9999px;
+  border: 0;
+  background: var(--mp-red);
+  color: var(--mp-white);
+  font-family: var(--mp-font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(227, 30, 36, 0.28);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mp-reto__btn:hover:not(:disabled) {
+  background: var(--mp-red-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(227, 30, 36, 0.36);
+}
+
+.mp-reto__btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.mp-reto__privacy {
+  font-size: 0.8rem;
+  color: var(--mp-gray-400);
+  margin: 0;
+  max-width: 520px;
+}
+
+/* ── Estados (error / éxito) ── */
+.mp-reto__status {
+  display: none;
+  width: 100%;
+  border-radius: 16px;
+  padding: 16px 20px;
+  font-size: 0.94rem;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.mp-reto__status.is-error {
+  display: block;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.mp-reto__success {
+  display: none;
+  text-align: center;
+  padding: 28px 16px;
+}
+
+.mp-reto__success.is-visible {
+  display: block;
+}
+
+.mp-reto__success-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(227, 30, 36, 0.1);
+  color: var(--mp-red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.mp-reto__success h3 {
+  font-family: var(--mp-font-head);
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0 0 12px;
+  color: var(--mp-black);
+}
+
+.mp-reto__success p {
+  font-size: 1rem;
+  color: var(--mp-gray-600);
+  max-width: 520px;
+  margin: 0 auto 24px;
+}
+
+.mp-reto__btn--secondary {
+  background: var(--mp-black);
+  box-shadow: none;
+}
+
+.mp-reto__btn--secondary:hover:not(:disabled) {
+  background: #333333;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+
+/* ── Responsive ── */
+@media (max-width: 720px) {
+  .mp-reto__member-grid,
+  .mp-reto__compare-grid,
+  .mp-reto__visual-toggle {
+    grid-template-columns: 1fr;
+  }
+
+  .mp-reto__hint,
+  .mp-reto__compare-grid,
+  .mp-reto__indented {
+    padding-left: 0;
+  }
+
+  .mp-reto__band {
+    border-radius: 24px;
+    padding: 14px;
+  }
+
+  .mp-reto__card {
+    border-radius: 20px;
+    padding: 22px 18px;
+  }
+
+  .mp-reto__btn {
+    width: 100%;
+  }
+}

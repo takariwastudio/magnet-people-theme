@@ -1,0 +1,18 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "magnet/reto-magnet",
+  "title": "Reto Magnet",
+  "description": "Formulario nativo de WordPress para el Reto Magnet mensual (sin servicios externos).",
+  "category": "magnet",
+  "icon": "megaphone",
+  "acf": {
+    "mode": "auto",
+    "renderTemplate": "blocks/reto-magnet/render.php"
+  },
+  "supports": {
+    "anchor": true,
+    "align": ["full"]
+  },
+  "example": {}
+}

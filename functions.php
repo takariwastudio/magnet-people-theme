@@ -3,7 +3,7 @@
  * Magnet People — functions.php v2
  * Takariwa Studio
  *
- * @version 2.3.0 — debe coincidir con "Version" de style.css
+ * @version 2.4.0 — debe coincidir con "Version" de style.css
  */
 
 // Versión del tema (de style.css): se usa para invalidar la caché de CSS/JS en cada release
@@ -79,6 +79,7 @@ add_action('wp_enqueue_scripts', function () {
 });
 
 require get_template_directory() . '/inc/members.php';
+require get_template_directory() . '/inc/reto-magnet.php';
 
 add_filter('excerpt_length', fn() => 20);
 add_filter('excerpt_more', fn() => '');
@@ -331,8 +332,9 @@ add_action('acf/init', function () {
         'people-grid'   => 'Magnet People Grid',
         'blog-grid'     => 'Magnet Blog Grid',
         'video'         => 'Magnet Video',
-        'pricing'       => 'Magnet Pricing',
-        'contact-form'  => 'Magnet Contact Form',
+        'pricing'        => 'Magnet Pricing',
+        'contact-form'   => 'Magnet Contact Form',
+        'reto-magnet'    => 'Reto Magnet',
     ];
 
     foreach ($blocks as $slug => $title) {
@@ -517,6 +519,20 @@ function magnet_register_acf_fields() {
             ['key'=>'field_cf_bg_image',  'label'=>'Imagen de fondo',         'name'=>'cf_bg_image',  'type'=>'image', 'return_format'=>'id', 'preview_size'=>'medium', 'instructions'=>'Textura azul con manchas rojas. Ideal 3240×1220 px (se recorta con cover).'],
         ],
         'location' => [[['param'=>'block','operator'=>'==','value'=>'acf/contact-form']]],
+    ]);
+
+    // Reto Magnet — formulario nativo de WordPress (reutilizable cada mes, sin servicios externos)
+    acf_add_local_field_group([
+        'key'    => 'group_magnet_reto_magnet',
+        'title'  => 'Reto Magnet',
+        'fields' => [
+            ['key'=>'field_rm_eyebrow',  'label'=>'Etiqueta superior',          'name'=>'rm_eyebrow',  'type'=>'text',     'default_value'=>'Reto Magnet', 'placeholder'=>'Ej. Reto Magnet de diciembre'],
+            ['key'=>'field_rm_title',    'label'=>'Título del reto',            'name'=>'rm_title',    'type'=>'text',     'placeholder'=>'Ej. Lo que este año me enseñó'],
+            ['key'=>'field_rm_intro',    'label'=>'Texto introductorio',        'name'=>'rm_intro',    'type'=>'textarea', 'rows'=>3, 'new_lines'=>'', 'placeholder'=>'Describe el reto de este mes y qué recibirán con sus respuestas...'],
+            ['key'=>'field_rm_bg_color', 'label'=>'Color de fondo (opcional)',  'name'=>'rm_bg_color', 'type'=>'color_picker', 'instructions'=>'Vacío = degradado azul cielo de Magnet.'],
+            ['key'=>'field_rm_bg_image', 'label'=>'Imagen de fondo (opcional)', 'name'=>'rm_bg_image', 'type'=>'image', 'return_format'=>'id', 'preview_size'=>'medium'],
+        ],
+        'location' => [[['param'=>'block','operator'=>'==','value'=>'acf/reto-magnet']]],
     ]);
 }
 
